@@ -1,9 +1,8 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:movie/providers/favorite_provider.dart';
-import 'package:movie/screens/favorites_page/movie_card.dart';
+import 'package:movie/screens/favorites_page/Movie_card.dart';
 import 'package:movie/screens/home_page/detail_movie.dart';
+import 'package:movie/screens/home_page/home_page.dart';
 import 'package:provider/provider.dart';
 
 class FavoriteScreen extends StatefulWidget {
@@ -31,7 +30,12 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => DetailMovie(movie: favoriteMovies[index]), // Naviguer vers la page de détails
+                        builder: (context) => DetailMovie(
+                          title: favoriteMovies[index].title,
+                          image: favoriteMovies[index].image,
+                          synopsis: favoriteMovies[index].synopsis,
+                          releaseDate: favoriteMovies[index].releaseDate,
+                        ), // Naviguer vers la page de détails
                       ),
                     );
                   },
@@ -42,7 +46,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
         onPressed: () {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => const Home_page()),
+            MaterialPageRoute(builder: (context) => HomePage()),
           );
         },
         child: const Icon(Icons.home),
