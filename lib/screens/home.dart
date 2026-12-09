@@ -21,7 +21,7 @@ class _HomeState extends State<Home> {
     final List<Widget> pages = [
       HomePage(),
       SearchPage(),
-      FavoritesPage(),
+      FavoriteScreen(),
       AccountPage(),
     ];
 
